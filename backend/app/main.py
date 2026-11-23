@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from . import db
 from .mqtt_client import mqtt_service
-from .routers import led, soil
+from .routers import email_alert, led, soil
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s")
 log = logging.getLogger("main")
@@ -22,6 +22,7 @@ async def lifespan(app: FastAPI):
         log.error("Không kết nối được PostgreSQL (%s): %s", settings.DATABASE_URL.split("@")[-1], exc)
     led.register_mqtt()
     soil.register_mqtt()
+    soil.add_listener(email_alert.on_soil_moisture)
     mqtt_service.start()
     yield
     mqtt_service.stop()
@@ -32,6 +33,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 app.include_router(led.router)
 app.include_router(soil.router)
+app.include_router(email_alert.router)
 
 
 @app.get("/api/health", tags=["Hệ thống"])

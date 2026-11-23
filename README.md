@@ -16,6 +16,7 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 |---|---|---|
 | 2 | Tắt đèn LED cảnh báo | ESP32 bật LED khi độ ẩm KK < 40%, nút "Tắt cảnh báo" trên FE tắt LED qua MQTT |
 | 3 | Hiển thị độ ẩm đất | ESP32 đọc 10s/lần, publish trung bình 1 phút/lần → BE lưu PostgreSQL → FE gauge + biểu đồ |
+| 4 | Email nhắc tưới | BE nhận độ ẩm đất < 40% → gửi email qua SMTP (`smtplib`), nhắc lại mỗi 60 phút nếu đất vẫn khô |
 
 ## MQTT topics
 
@@ -34,6 +35,8 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 | POST | `/api/led/off` | Publish lệnh tắt cảnh báo xuống ESP32 |
 | GET | `/api/soil/latest` | Độ ẩm đất mới nhất + trạng thái ("Đất khô, cần tưới"...) |
 | GET | `/api/soil/history?limit=60` | Danh sách độ ẩm đất gần nhất (tăng dần theo thời gian) |
+| GET | `/api/email/latest` | Email nhắc tưới gửi gần nhất (thời gian, người nhận, kết quả) |
+| POST | `/api/email/test` | Gửi email thử để kiểm tra cấu hình SMTP |
 
 Tài liệu Swagger: <http://localhost:8000/docs>
 
@@ -57,6 +60,11 @@ pip install -r requirements.txt
 copy .env.example .env        # Linux/macOS: cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
+
+**Cấu hình email (ID 4)** trong `backend/.env`:
+- Gmail: bật xác minh 2 bước → tạo *App Password* tại <https://myaccount.google.com/apppasswords> → điền vào `SMTP_USER` / `SMTP_PASSWORD`.
+- `ALERT_EMAIL_TO`: email nhận cảnh báo.
+- Kiểm tra nhanh bằng nút **Gửi email thử** trên dashboard hoặc `POST /api/email/test`.
 
 ### 4. Frontend (Node-RED)
 Flow Node-RED làm riêng (không nằm trong repo), dùng node `http request` gọi các API ở bảng **API** tới `http://localhost:8000`. Body POST gửi dạng JSON.

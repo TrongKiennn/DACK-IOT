@@ -28,6 +28,16 @@ class Settings:
     AIR_HUMIDITY_THRESHOLD: float = _get_float("AIR_HUMIDITY_THRESHOLD", 40.0)
     SOIL_MOISTURE_THRESHOLD: float = _get_float("SOIL_MOISTURE_THRESHOLD", 40.0)
 
+    # SMTP (gửi email nhắc tưới)
+    SMTP_HOST: str = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
+    SMTP_STARTTLS: bool = os.getenv("SMTP_STARTTLS", "true").lower() in ("1", "true", "yes")
+    SMTP_USER: str = os.getenv("SMTP_USER", "")
+    SMTP_PASSWORD: str = os.getenv("SMTP_PASSWORD", "")
+    SMTP_FROM: str = os.getenv("SMTP_FROM", "")
+    ALERT_EMAIL_TO: str = os.getenv("ALERT_EMAIL_TO", "")  # nhiều email cách nhau bởi dấu phẩy
+    EMAIL_REMINDER_MINUTES: float = _get_float("EMAIL_REMINDER_MINUTES", 60)
+
     def topic(self, suffix: str) -> str:
         return f"{self.MQTT_TOPIC_PREFIX}/{suffix}"
 

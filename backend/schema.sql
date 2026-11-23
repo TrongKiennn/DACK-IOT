@@ -8,3 +8,16 @@ CREATE TABLE IF NOT EXISTS soil_moisture (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_soil_moisture_created_at ON soil_moisture (created_at DESC);
+
+-- [ID 4] Lịch sử gửi email nhắc tưới
+CREATE TABLE IF NOT EXISTS email_logs (
+    id          BIGSERIAL PRIMARY KEY,
+    kind        VARCHAR(16) NOT NULL DEFAULT 'alert',  -- alert | test
+    recipients  TEXT        NOT NULL,
+    subject     TEXT        NOT NULL,
+    moisture    REAL,
+    status      VARCHAR(16) NOT NULL,                  -- sent | failed
+    error       TEXT,
+    sent_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_email_logs_sent_at ON email_logs (sent_at DESC);
