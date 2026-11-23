@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from . import db
 from .mqtt_client import mqtt_service
-from .routers import email_alert, led, soil
+from .routers import auth, email_alert, led, soil
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s")
 log = logging.getLogger("main")
@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Smart Pot Backend", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
+app.include_router(auth.router)
 app.include_router(led.router)
 app.include_router(soil.router)
 app.include_router(email_alert.router)

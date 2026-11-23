@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException
 from .. import db
 from ..config import settings
 from ..mailer import MailError, send_mail
+from .auth import get_registered_emails
 
 log = logging.getLogger("email")
 router = APIRouter(prefix="/api/email", tags=["Thông báo email"])
@@ -20,6 +21,14 @@ _last_sent_at: Optional[float] = None
 
 
 def get_recipients() -> List[str]:
+    """Gửi tới email của người dùng đã đăng ký; chưa có ai đăng ký thì dùng ALERT_EMAIL_TO."""
+    try:
+        emails = get_registered_emails()
+    except Exception:
+        log.exception("Không đọc được danh sách người dùng")
+        emails = []
+    if emails:
+        return emails
     return [e.strip() for e in settings.ALERT_EMAIL_TO.split(",") if e.strip()]
 
 

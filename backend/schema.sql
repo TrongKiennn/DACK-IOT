@@ -1,5 +1,13 @@
 -- Schema PostgreSQL cho Chậu cây thông minh (chạy tự động khi backend khởi động)
 
+-- [ID 5] Tài khoản người dùng (mật khẩu lưu dạng hash PBKDF2-SHA256)
+CREATE TABLE IF NOT EXISTS users (
+    id             BIGSERIAL PRIMARY KEY,
+    email          VARCHAR(255) NOT NULL UNIQUE,
+    password_hash  TEXT         NOT NULL,
+    created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
 -- [ID 3] Độ ẩm đất do ESP32 gửi lên mỗi phút
 CREATE TABLE IF NOT EXISTS soil_moisture (
     id          BIGSERIAL PRIMARY KEY,

@@ -16,7 +16,8 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 |---|---|---|
 | 2 | Tắt đèn LED cảnh báo | ESP32 bật LED khi độ ẩm KK < 40%, nút "Tắt cảnh báo" trên FE tắt LED qua MQTT |
 | 3 | Hiển thị độ ẩm đất | ESP32 đọc 10s/lần, publish trung bình 1 phút/lần → BE lưu PostgreSQL → FE gauge + biểu đồ |
-| 4 | Email nhắc tưới | BE nhận độ ẩm đất < 40% → gửi email qua SMTP (`smtplib`), nhắc lại mỗi 60 phút nếu đất vẫn khô |
+| 4 | Email nhắc tưới | BE nhận độ ẩm đất < 40% → gửi email qua SMTP (`smtplib`) tới các tài khoản đã đăng ký, nhắc lại mỗi 60 phút nếu đất vẫn khô |
+| 5 | Đăng ký / đăng nhập | Email + mật khẩu, hash PBKDF2-SHA256 (có salt), lưu bảng `users` PostgreSQL, không dùng JWT |
 
 ## MQTT topics
 
@@ -31,6 +32,8 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 | Method | Path | Mô tả |
 |---|---|---|
 | GET | `/api/health` | Trạng thái backend, MQTT |
+| POST | `/api/auth/register` | `{"email","password","confirm_password"}` → 201 / 400 / 409 |
+| POST | `/api/auth/login` | `{"email","password"}` → 200 `{"ok":true,"user":{...}}` / 401 |
 | GET | `/api/led/status` | Trạng thái đèn LED mới nhất do ESP32 gửi lên |
 | POST | `/api/led/off` | Publish lệnh tắt cảnh báo xuống ESP32 |
 | GET | `/api/soil/latest` | Độ ẩm đất mới nhất + trạng thái ("Đất khô, cần tưới"...) |
@@ -63,7 +66,7 @@ uvicorn app.main:app --reload --port 8000
 
 **Cấu hình email (ID 4)** trong `backend/.env`:
 - Gmail: bật xác minh 2 bước → tạo *App Password* tại <https://myaccount.google.com/apppasswords> → điền vào `SMTP_USER` / `SMTP_PASSWORD`.
-- `ALERT_EMAIL_TO`: email nhận cảnh báo.
+- Email cảnh báo được gửi tới **tất cả tài khoản đã đăng ký**; `ALERT_EMAIL_TO` chỉ dùng khi chưa có tài khoản nào.
 - Kiểm tra nhanh bằng nút **Gửi email thử** trên dashboard hoặc `POST /api/email/test`.
 
 ### 4. Frontend (Node-RED)
