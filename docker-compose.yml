@@ -1,0 +1,17 @@
+# PostgreSQL cho backend: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartpot-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartpot
+      POSTGRES_USER: smartpot
+      POSTGRES_PASSWORD: smartpot
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartpot-pgdata:/var/lib/postgresql/data
+
+volumes:
+  smartpot-pgdata:

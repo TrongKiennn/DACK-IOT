@@ -5,7 +5,7 @@ Hệ thống IoT gồm 3 phần (repo này chứa **backend**):
 | Thành phần | Công nghệ | Thư mục |
 |---|---|---|
 | Mạch | ESP32 mô phỏng trên **Wokwi** (Arduino C++) | làm riêng trên Wokwi |
-| Backend | **FastAPI** + MQTT (paho-mqtt) | `backend/` |
+| Backend | **FastAPI** + MQTT (paho-mqtt) + **PostgreSQL** | `backend/` |
 | Frontend | **Node-RED** + FlowFuse Dashboard 2 | làm riêng trên Node-RED |
 
 MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được), prefix topic `smartpot/g01`.
@@ -15,6 +15,7 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 | ID | Tính năng | Ghi chú |
 |---|---|---|
 | 2 | Tắt đèn LED cảnh báo | ESP32 bật LED khi độ ẩm KK < 40%, nút "Tắt cảnh báo" trên FE tắt LED qua MQTT |
+| 3 | Hiển thị độ ẩm đất | ESP32 đọc 10s/lần, publish trung bình 1 phút/lần → BE lưu PostgreSQL → FE gauge + biểu đồ |
 
 ## MQTT topics
 
@@ -22,6 +23,7 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 |---|---|---|
 | `smartpot/g01/led/state` | ESP32 → BE (retained) | `{"led":"on","muted":false,"humidity":35.2,"threshold":40}` |
 | `smartpot/g01/led/cmd` | BE → ESP32 | `{"action":"off"}` |
+| `smartpot/g01/soil/moisture` | ESP32 → BE | `{"moisture":35.2,"adc":2650,"samples":6}` |
 
 ## API
 
@@ -30,6 +32,8 @@ MQTT broker mặc định: `broker.hivemq.com:1883` (Wokwi truy cập được),
 | GET | `/api/health` | Trạng thái backend, MQTT |
 | GET | `/api/led/status` | Trạng thái đèn LED mới nhất do ESP32 gửi lên |
 | POST | `/api/led/off` | Publish lệnh tắt cảnh báo xuống ESP32 |
+| GET | `/api/soil/latest` | Độ ẩm đất mới nhất + trạng thái ("Đất khô, cần tưới"...) |
+| GET | `/api/soil/history?limit=60` | Danh sách độ ẩm đất gần nhất (tăng dần theo thời gian) |
 
 Tài liệu Swagger: <http://localhost:8000/docs>
 
@@ -38,7 +42,13 @@ Tài liệu Swagger: <http://localhost:8000/docs>
 ### 1. Mạch (Wokwi)
 Code ESP32 lập trình trực tiếp trên <https://wokwi.com> (không nằm trong repo). ESP32 kết nối cùng MQTT broker, publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
 
-### 2. Backend
+### 2. PostgreSQL
+```bash
+docker compose up -d          # tạo DB smartpot / user smartpot / pass smartpot ở cổng 5432
+```
+Hoặc dùng PostgreSQL có sẵn rồi sửa `DATABASE_URL` trong `backend/.env`. Bảng được tạo tự động từ `backend/schema.sql` khi backend khởi động.
+
+### 3. Backend
 ```bash
 cd backend
 python -m venv .venv
@@ -48,5 +58,5 @@ copy .env.example .env        # Linux/macOS: cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 3. Frontend (Node-RED)
+### 4. Frontend (Node-RED)
 Flow Node-RED làm riêng (không nằm trong repo), dùng node `http request` gọi các API ở bảng **API** tới `http://localhost:8000`. Body POST gửi dạng JSON.
