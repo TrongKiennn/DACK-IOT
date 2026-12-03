@@ -1,8 +1,8 @@
 """Gửi email đơn giản qua SMTP bằng smtplib (Gmail: dùng App Password)."""
+
 import logging
 import smtplib
 from email.message import EmailMessage
-from typing import List
 
 from .config import settings
 
@@ -13,7 +13,7 @@ class MailError(Exception):
     pass
 
 
-def send_mail(recipients: List[str], subject: str, body: str) -> None:
+def send_mail(recipients: list[str], subject: str, body: str) -> None:
     if not settings.SMTP_HOST:
         raise MailError("Chưa cấu hình SMTP_HOST trong .env")
     if not recipients:
@@ -27,7 +27,9 @@ def send_mail(recipients: List[str], subject: str, body: str) -> None:
 
     try:
         if settings.SMTP_PORT == 465:
-            server = smtplib.SMTP_SSL(settings.SMTP_HOST, settings.SMTP_PORT, timeout=15)
+            server = smtplib.SMTP_SSL(
+                settings.SMTP_HOST, settings.SMTP_PORT, timeout=15
+            )
         else:
             server = smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=15)
         with server:

@@ -1,45 +1,42 @@
-"""Kết nối PostgreSQL (psycopg 3) và khởi tạo schema."""
-import logging
-from contextlib import contextmanager
-from pathlib import Path
-from typing import Any, Iterator, List, Optional, Sequence
+"""Kết nối PostgreSQL bất đồng bộ (SQLAlchemy 2 async + asyncpg)."""
+from collections.abc import AsyncIterator
+from typing import Annotated
 
-import psycopg
-from psycopg.rows import dict_row
+from fastapi import Depends
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase
 
 from .config import settings
 
-log = logging.getLogger("db")
+engine = create_async_engine(
+    settings.database_url,
+    pool_size=30,
+    max_overflow=30,
+    pool_timeout=30,
+    pool_recycle=1800,
+    pool_pre_ping=True,
+)
 
-SCHEMA_FILE = Path(__file__).resolve().parent.parent / "schema.sql"
-
-
-@contextmanager
-def get_conn() -> Iterator[psycopg.Connection]:
-    """Mở 1 kết nối, tự commit khi thành công / rollback khi lỗi."""
-    with psycopg.connect(settings.DATABASE_URL, row_factory=dict_row, connect_timeout=5) as conn:
-        yield conn
-
-
-def init_db() -> None:
-    sql = SCHEMA_FILE.read_text(encoding="utf-8")
-    with get_conn() as conn:
-        conn.execute(sql)
-    log.info("Đã khởi tạo schema PostgreSQL")
+AsyncSessionLocal = async_sessionmaker(engine, autoflush=False, expire_on_commit=False)
 
 
-def fetch_one(sql: str, params: Sequence[Any] = ()) -> Optional[dict]:
-    with get_conn() as conn:
-        return conn.execute(sql, params).fetchone()
+class Base(DeclarativeBase):
+    pass
 
 
-def fetch_all(sql: str, params: Sequence[Any] = ()) -> List[dict]:
-    with get_conn() as conn:
-        return conn.execute(sql, params).fetchall()
+async def get_db() -> AsyncIterator[AsyncSession]:
+    """Dependency FastAPI: mỗi request 1 session."""
+    async with AsyncSessionLocal() as session:
+        yield session
 
 
-def execute(sql: str, params: Sequence[Any] = ()) -> Optional[dict]:
-    """Chạy INSERT/UPDATE; trả về dòng đầu tiên nếu có RETURNING."""
-    with get_conn() as conn:
-        cur = conn.execute(sql, params)
-        return cur.fetchone() if cur.description else None
+# Dùng trong router: `async def endpoint(db: DbSession): ...`
+DbSession = Annotated[AsyncSession, Depends(get_db)]
+
+
+async def init_db() -> None:
+    """Tạo bảng nếu chưa có (bảng đã tồn tại thì giữ nguyên)."""
+    from . import models  # noqa: F401  (đăng ký model vào Base.metadata)
+
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)

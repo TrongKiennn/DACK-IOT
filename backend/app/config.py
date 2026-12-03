@@ -15,7 +15,7 @@ def _get_float(name: str, default: float) -> float:
 
 class Settings:
     # MQTT
-    MQTT_HOST: str = os.getenv("MQTT_HOST", "broker.hivemq.com")
+    MQTT_HOST: str = os.getenv("MQTT_HOST", "localhost")
     MQTT_PORT: int = int(os.getenv("MQTT_PORT", "1883"))
     MQTT_USERNAME: str = os.getenv("MQTT_USERNAME", "")
     MQTT_PASSWORD: str = os.getenv("MQTT_PASSWORD", "")
@@ -37,6 +37,15 @@ class Settings:
     SMTP_FROM: str = os.getenv("SMTP_FROM", "")
     ALERT_EMAIL_TO: str = os.getenv("ALERT_EMAIL_TO", "")  # nhiều email cách nhau bởi dấu phẩy
     EMAIL_REMINDER_MINUTES: float = _get_float("EMAIL_REMINDER_MINUTES", 60)
+
+    @property
+    def database_url(self) -> str:
+        """DATABASE_URL dạng postgresql://... -> đổi sang driver async asyncpg."""
+        url = self.DATABASE_URL
+        for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
+            if url.startswith(prefix):
+                return "postgresql+asyncpg://" + url[len(prefix):]
+        return url
 
     def topic(self, suffix: str) -> str:
         return f"{self.MQTT_TOPIC_PREFIX}/{suffix}"
