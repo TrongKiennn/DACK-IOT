@@ -38,6 +38,15 @@ class Settings:
     ALERT_EMAIL_TO: str = os.getenv("ALERT_EMAIL_TO", "")  # nhiều email cách nhau bởi dấu phẩy
     EMAIL_REMINDER_MINUTES: float = _get_float("EMAIL_REMINDER_MINUTES", 60)
 
+    @property
+    def database_url(self) -> str:
+        """DATABASE_URL dạng postgresql://... -> đổi sang driver async asyncpg."""
+        url = self.DATABASE_URL
+        for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
+            if url.startswith(prefix):
+                return "postgresql+asyncpg://" + url[len(prefix):]
+        return url
+
     def topic(self, suffix: str) -> str:
         return f"{self.MQTT_TOPIC_PREFIX}/{suffix}"
 

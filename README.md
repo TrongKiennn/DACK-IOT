@@ -38,8 +38,6 @@ MQTT broker: **Eclipse Mosquitto** chạy trên máy tính (`localhost:1883`, We
 | POST | `/api/led/off` | Publish lệnh tắt cảnh báo xuống ESP32 |
 | GET | `/api/soil/latest` | Độ ẩm đất mới nhất + trạng thái ("Đất khô, cần tưới"...) |
 | GET | `/api/soil/history?limit=60` | Danh sách độ ẩm đất gần nhất (tăng dần theo thời gian) |
-| GET | `/api/email/latest` | Email nhắc tưới gửi gần nhất (thời gian, người nhận, kết quả) |
-| POST | `/api/email/test` | Gửi email thử để kiểm tra cấu hình SMTP |
 
 Tài liệu Swagger: <http://localhost:8000/docs>
 
@@ -87,7 +85,7 @@ Code ESP32 lập trình trực tiếp trên <https://wokwi.com> (không nằm tr
 ```bash
 docker compose up -d postgres # tạo DB smartpot / user smartpot / pass smartpot ở cổng 5432
 ```
-Hoặc dùng PostgreSQL có sẵn rồi sửa `DATABASE_URL` trong `backend/.env`. Bảng được tạo tự động từ `backend/schema.sql` khi backend khởi động.
+Hoặc dùng PostgreSQL có sẵn rồi sửa `DATABASE_URL` trong `backend/.env`. Bảng được tạo tự động từ các model SQLAlchemy (`backend/app/models.py`) khi backend khởi động.
 
 ### 3. Backend
 ```bash
@@ -102,7 +100,6 @@ uvicorn app.main:app --reload --port 8000
 **Cấu hình email (ID 4)** trong `backend/.env`:
 - Gmail: bật xác minh 2 bước → tạo *App Password* tại <https://myaccount.google.com/apppasswords> → điền vào `SMTP_USER` / `SMTP_PASSWORD`.
 - Email cảnh báo được gửi tới **tất cả tài khoản đã đăng ký**; `ALERT_EMAIL_TO` chỉ dùng khi chưa có tài khoản nào.
-- Kiểm tra nhanh bằng nút **Gửi email thử** trên dashboard hoặc `POST /api/email/test`.
 
 ### 4. Frontend (Node-RED)
 Flow Node-RED làm riêng (không nằm trong repo), dùng node `http request` gọi các API ở bảng **API** tới `http://localhost:8000`. Body POST gửi dạng JSON.

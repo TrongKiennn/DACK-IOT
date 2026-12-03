@@ -1,24 +1,32 @@
 """MQTT client dùng chung cho backend (paho-mqtt 2.x)."""
+
+import asyncio
+import inspect
 import json
 import logging
 import uuid
-from typing import Any, Callable, Dict
+from collections.abc import Awaitable, Callable
+from concurrent.futures import Future
+from typing import Any
 
 import paho.mqtt.client as mqtt
+from paho.mqtt.enums import CallbackAPIVersion
 
 from .config import settings
 
 log = logging.getLogger("mqtt")
 
-Handler = Callable[[Any], None]
+# Handler là hàm thường hoặc hàm async (hàm async chạy trên event loop của FastAPI)
+Handler = Callable[[Any], None | Awaitable[None]]
 
 
 class MqttService:
     def __init__(self) -> None:
-        self._handlers: Dict[str, Handler] = {}
-        self._connected = False  # chỉ True sau khi nhận CONNACK thành công
+        self._handlers: dict[str, Handler] = {}
+        self._connected = False
+        self._loop: asyncio.AbstractEventLoop | None = None
         self.client = mqtt.Client(
-            mqtt.CallbackAPIVersion.VERSION2,
+            CallbackAPIVersion.VERSION2,
             client_id=f"smartpot-backend-{uuid.uuid4().hex[:8]}",
         )
         if settings.MQTT_USERNAME:
@@ -36,6 +44,8 @@ class MqttService:
             self.client.subscribe(topic, qos=1)
 
     def start(self) -> None:
+        """Gọi trong lifespan của FastAPI (lúc đang có event loop chạy)."""
+        self._loop = asyncio.get_running_loop()
         self.client.connect_async(settings.MQTT_HOST, settings.MQTT_PORT, keepalive=30)
         self.client.loop_start()
 
@@ -47,7 +57,9 @@ class MqttService:
     def connected(self) -> bool:
         return self._connected
 
-    def publish(self, topic: str, payload: Any, qos: int = 1, retain: bool = False) -> bool:
+    def publish(
+        self, topic: str, payload: Any, qos: int = 1, retain: bool = False
+    ) -> bool:
         data = payload if isinstance(payload, str) else json.dumps(payload)
         info = self.client.publish(topic, data, qos=qos, retain=retain)
         ok = info.rc == mqtt.MQTT_ERR_SUCCESS
@@ -78,10 +90,24 @@ class MqttService:
             payload = json.loads(raw)
         except json.JSONDecodeError:
             payload = raw
+        if inspect.iscoroutinefunction(handler):
+            # Callback này chạy trên thread của paho -> đẩy coroutine sang event loop
+            if self._loop is None:
+                log.error("Chưa có event loop, bỏ qua message topic %s", msg.topic)
+                return
+            future = asyncio.run_coroutine_threadsafe(handler(payload), self._loop)
+            future.add_done_callback(lambda f: self._log_error(f, msg.topic, raw))
+            return
         try:
             handler(payload)
-        except Exception:  # không để lỗi handler làm chết vòng lặp MQTT
+        except Exception:
             log.exception("Lỗi xử lý message topic %s: %s", msg.topic, raw)
+
+    @staticmethod
+    def _log_error(future: Future, topic: str, raw: str) -> None:
+        exc = future.exception()
+        if exc is not None:
+            log.error("Lỗi xử lý message topic %s: %s", topic, raw, exc_info=exc)
 
 
 mqtt_service = MqttService()
