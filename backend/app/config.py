@@ -15,7 +15,7 @@ def _get_float(name: str, default: float) -> float:
 
 class Settings:
     # MQTT
-    MQTT_HOST: str = os.getenv("MQTT_HOST", "localhost")
+    MQTT_HOST: str = os.getenv("MQTT_HOST", "broker.hivemq.com")
     MQTT_PORT: int = int(os.getenv("MQTT_PORT", "1883"))
     MQTT_USERNAME: str = os.getenv("MQTT_USERNAME", "")
     MQTT_PASSWORD: str = os.getenv("MQTT_PASSWORD", "")

@@ -8,7 +8,7 @@ Hệ thống IoT gồm 3 phần (repo này chứa **backend**):
 | Backend | **FastAPI** + MQTT (paho-mqtt) + **PostgreSQL** | `backend/` |
 | Frontend | **Node-RED** + FlowFuse Dashboard 2 | làm riêng trên Node-RED |
 
-MQTT broker: **Eclipse Mosquitto** chạy trên máy tính (`localhost:1883`, WebSocket `9001`), prefix topic `smartpot/g01`. Xem mục **MQTT Broker (Mosquitto)** bên dưới.
+MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpot/g01`.
 
 ## Tính năng đã làm
 
@@ -43,43 +43,26 @@ Tài liệu Swagger: <http://localhost:8000/docs>
 
 ## Chạy hệ thống
 
-### 0. MQTT Broker (Eclipse Mosquitto)
+### 0. MQTT Broker (HiveMQ public)
 
 ```
  ESP32 (Wokwi) ──MQTT──┐
- MQTTX ────────MQTT────┼──► Mosquitto (máy tính :1883 / ws :9001) ◄──MQTT── FastAPI backend
-                       │
+ MQTTX ────────MQTT────┼──► broker.hivemq.com:1883 ◄──MQTT── FastAPI backend
 ```
 
-**Chạy broker** (cấu hình ở `mosquitto/config/mosquitto.conf`):
-```bash
-docker compose up -d mosquitto          # cần Docker Desktop đang chạy
-docker logs -f smartpot-mosquitto       # xem log kết nối / subscribe
-```
-Không dùng Docker: `winget install EclipseFoundation.Mosquitto`, rồi chạy
-`"C:\Program Files\mosquitto\mosquitto.exe" -c mosquitto\config\mosquitto.conf -v`
-(comment 2 dòng `persistence` trong file conf, và dừng service *Mosquitto Broker* mặc định nếu nó đang chiếm cổng 1883).
+Không cần cài broker. ESP32 (`firmware/sketch.ino`) và backend (`MQTT_HOST` trong `.env`) phải cùng trỏ tới `broker.hivemq.com`.
+Broker công cộng: ai biết topic cũng publish/subscribe được, chỉ dùng cho demo.
 
 **Test bằng MQTTX** (<https://mqttx.app>):
-1. *New Connection* → Host `mqtt://localhost`, Port `1883` (MQTTX Web: `ws://localhost`, Port `9001`, Path `/mqtt`), không cần username/password.
+1. *New Connection* → Host `mqtt://broker.hivemq.com`, Port `1883`, không cần username/password.
 2. *New Subscription* → `smartpot/g01/#` để thấy mọi message của hệ thống.
 3. Publish giả lập ESP32 → topic `smartpot/g01/soil/moisture`, payload `{"moisture":35.2,"adc":2650,"samples":6}` → backend lưu DB, `GET /api/soil/latest` trả về giá trị mới.
 4. Gọi `POST /api/led/off` trên Swagger → MQTTX nhận `{"action":"off"}` ở `smartpot/g01/led/cmd`.
 
-**Kết nối ESP32 trên Wokwi**: Wokwi chạy mô phỏng trên cloud nên **không thấy `localhost` của máy bạn**. Chọn 1 cách:
-
-| Cách | Cấu hình trong code ESP32 |
-|---|---|
-| **Wokwi for VS Code** (khuyên dùng – có sẵn Private IoT Gateway) | `mqtt_server = "host.wokwi.internal"`, port `1883`, WiFi `Wokwi-GUEST` |
-| **Wokwi trên trình duyệt + Private Gateway** (cần Wokwi Club): tải `wokwigw` tại <https://github.com/wokwi/wokwigw/releases>, chạy nó, trong Wokwi nhấn **F1 → Enable Private Wokwi IoT Gateway** | `mqtt_server = "host.wokwi.internal"`, port `1883` |
-| **Wokwi trên trình duyệt + TCP tunnel** (miễn phí): `ssh -p 443 -R0:localhost:1883 tcp@a.pinggy.io` (hoặc `ngrok tcp 1883`) → lấy host:port công khai | `mqtt_server = "<host tunnel>"`, port `<port tunnel>` — nên đặt `allow_anonymous false` + `password_file` khi public broker |
-
-Topic/payload trong code ESP32 giữ nguyên như bảng **MQTT topics**. Kiểm tra: log broker hiện `New client connected ... as <client-id ESP32>` và MQTTX (đang sub `smartpot/g01/#`) nhận được dữ liệu cảm biến.
-
-**Backend FastAPI**: `backend/.env` đặt `MQTT_HOST=localhost`, `MQTT_PORT=1883` (mặc định trong `.env.example`). Khởi động backend → `GET /api/health` phải trả `"mqtt_connected": true`; backend subscribe `led/state`, `soil/moisture` và publish lệnh vào `led/cmd`.
+**Backend FastAPI**: khởi động backend → `GET /api/health` phải trả `"mqtt_connected": true`; backend subscribe `led/state`, `soil/moisture` và publish lệnh vào `led/cmd`.
 
 ### 1. Mạch (Wokwi)
-Code ESP32 lập trình trực tiếp trên <https://wokwi.com> (không nằm trong repo). ESP32 kết nối tới Mosquitto (xem mục 0), publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
+Code ESP32 ở `firmware/sketch.ino`, chạy mô phỏng trên <https://wokwi.com>. ESP32 kết nối tới `broker.hivemq.com` (xem mục 0), publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
 
 ### 2. PostgreSQL
 ```bash
