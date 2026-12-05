@@ -1,8 +1,18 @@
 """Model SQLAlchemy (tương ứng các bảng PostgreSQL)."""
-from datetime import datetime
-from typing import Optional
 
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, Float, Index, Integer, String, Text, func
+from datetime import datetime
+
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Float,
+    Index,
+    Integer,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -16,7 +26,9 @@ class User(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     email: Mapped[str] = mapped_column(String(255), unique=True)
     password_hash: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 class SoilMoisture(Base):
@@ -24,11 +36,15 @@ class SoilMoisture(Base):
 
     __tablename__ = "soil_moisture"
     __table_args__ = (
-        CheckConstraint("moisture BETWEEN 0 AND 100", name="soil_moisture_moisture_check"),
+        CheckConstraint(
+            "moisture BETWEEN 0 AND 100", name="soil_moisture_moisture_check"
+        ),
         Index("idx_soil_moisture_created_at", "created_at"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     moisture: Mapped[float] = mapped_column(Float(precision=24))  # REAL
-    adc: Mapped[Optional[int]] = mapped_column(Integer)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    adc: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
