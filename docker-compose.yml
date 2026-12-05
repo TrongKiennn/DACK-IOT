@@ -1,4 +1,4 @@
-# PostgreSQL + MQTT broker cho backend: docker compose up -d
+# PostgreSQL cho backend: docker compose up -d
 services:
   postgres:
     image: postgres:16-alpine
@@ -13,17 +13,5 @@ services:
     volumes:
       - smartpot-pgdata:/var/lib/postgresql/data
 
-  mosquitto:
-    image: eclipse-mosquitto:2
-    container_name: smartpot-mosquitto
-    restart: unless-stopped
-    ports:
-      - "1883:1883"   # MQTT TCP
-      - "9001:9001"   # MQTT over WebSocket
-    volumes:
-      - ./mosquitto/config:/mosquitto/config
-      - smartpot-mosquitto-data:/mosquitto/data
-
 volumes:
   smartpot-pgdata:
-  smartpot-mosquitto-data:
