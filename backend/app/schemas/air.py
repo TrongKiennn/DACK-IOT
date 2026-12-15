@@ -11,4 +11,12 @@ class AirReadingIn(BaseModel): # Schema cho dữ liệu ESP32 gửi lên qua MQT
 
 class AirReadingOut(BaseModel):
   model_config = ConfigDict(from_attributes = True) # Tạo schema trực tiếp từ object AirHumidity của SQLAlchemy
-  
+  humidity: float
+  created_at: datetime # Tra về 2 giá trị độ ẩm và thời điểm đo
+
+
+class AirLatesOut(BaseModel): # Schema cho API giá trị mới nhất, dùng cho gauge
+  humidity: float | None = None
+  created_at: datetime | None = None # Để là None khi DB chưa có dữ liệu, để API vẫn trả về bình thường chứ không lỗi.
+  status: str # Chuỗi trạng thái để hiển thị, ví dụ: "Không khí khô"
+  threshold: float # Ngưỡng 40%, lấy từ AIR_HUMIDITY_THRESHOLD trong .env. Gửi kèm để giao diện biết ngưỡng.
