@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class SoilReadingIn(BaseModel):
-    """Payload ESP32 gửi qua MQTT: {"moisture": 35.2, "adc": 2650, "samples": 6}."""
+    """Payload ESP32 gửi qua MQTT: {"moisture": 35.2, "adc": 2650}."""
 
     moisture: float = Field(ge=0, le=100)
     adc: int | None = None
