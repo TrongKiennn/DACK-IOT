@@ -1,6 +1,5 @@
 """[ID 3] Nghiệp vụ độ ẩm đất: nhận từ ESP32 qua MQTT, lưu DB, cung cấp dữ liệu cho FE."""
 import logging
-from collections.abc import Callable
 from typing import Any
 
 from pydantic import ValidationError
@@ -12,17 +11,11 @@ from ..models import SoilMoisture
 from ..mqtt_client import mqtt_service
 from ..repositories.soil_repository import SoilRepository
 from ..schemas.soil import SoilLatestOut, SoilReadingIn
+from . import email_service
 
 log = logging.getLogger("soil")
 
 TOPIC_SOIL = settings.topic("soil/moisture")
-
-# Các hàm được gọi sau khi lưu 1 bản ghi mới (vd: kiểm tra gửi email)
-_listeners: list[Callable[[float], None]] = []
-
-
-def add_listener(fn: Callable[[float], None]) -> None:
-    _listeners.append(fn)
 
 
 def soil_status(moisture: float | None) -> str:
@@ -47,11 +40,8 @@ async def handle_mqtt_message(payload: Any) -> None:
         await SoilRepository(db).create(moisture, reading.adc)
     log.info("Lưu độ ẩm đất %.1f%% (adc=%s)", moisture, reading.adc)
 
-    for fn in _listeners:
-        try:
-            fn(moisture)
-        except Exception:
-            log.exception("Lỗi listener độ ẩm đất")
+    # Kiểm tra đất khô thì gửi email nhắc tưới
+    await email_service.check_soil_moisture(moisture)
 
 
 def register_mqtt() -> None:
