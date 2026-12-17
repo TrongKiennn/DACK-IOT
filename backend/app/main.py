@@ -13,7 +13,7 @@ from .config import settings
 from .exceptions import AppError
 from .mqtt_client import mqtt_service
 from .routers import auth, led, soil
-from .services import led_service, soil_service
+from .services import air_service, email_service, led_service, soil_service
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s"
@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
             settings.DATABASE_URL.split("@")[-1],
             exc,
         )
+    air_service.register_mqtt()
     led_service.register_mqtt()
     soil_service.register_mqtt()
     mqtt_service.start()
