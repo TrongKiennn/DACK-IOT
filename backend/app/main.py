@@ -12,8 +12,8 @@ from . import db
 from .config import settings
 from .exceptions import AppError
 from .mqtt_client import mqtt_service
-from .routers import auth, led, soil
-from .services import led_service, soil_service
+from .routers import air, auth, led, soil
+from .services import air_service, led_service, soil_service
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s"
@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
             settings.DATABASE_URL.split("@")[-1],
             exc,
         )
+    air_service.register_mqtt()
     led_service.register_mqtt()
     soil_service.register_mqtt()
     mqtt_service.start()
@@ -60,6 +61,7 @@ async def db_error_handler(request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(status_code=503, content={"detail": "Không truy cập được database"})
 
 
+app.include_router(air.router) # Thiếu dòng này thì API trả 404
 app.include_router(auth.router)
 app.include_router(led.router)
 app.include_router(soil.router)
