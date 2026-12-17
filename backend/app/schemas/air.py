@@ -3,6 +3,15 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 # BaseModel là lớp gốc của mọi schema. ConfigDict dùng để cấu hình schema. Field dùng để đặt giới hạn cho giá trị
+from typing import Annotated
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+# AfterValidator chạy thêm một hàm sau khi Pydantic kiểm tra kiểu xong
+
+Humidity = Annotated[float, AfterValidator(lambda v: round(v, 1))]
+"""Tạo kiểu Humidity, là float được làm tròn 1 chữ số. Sau đó đổi 2 dòng:
+
+Trong AirReadingOut: humidity: Humidity
+Trong AirLatestOut: humidity: Humidity | None = None"""
 
 class AirReadingIn(BaseModel): # Schema cho dữ liệu ESP32 gửi lên qua MQTT
     """Payload ESP32 gửi qua MQTT. Ví dụ: {"humidity": 55.2, "samples": 5}."""
