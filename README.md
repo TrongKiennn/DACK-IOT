@@ -14,6 +14,7 @@ MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpo
 
 | ID | Tính năng | Ghi chú |
 |---|---|---|
+| 1 | Hiển thị độ ẩm không khí | ESP32 đọc DHT 1s/lần, publish trung bình 5 mẫu mỗi 5s → BE lưu PostgreSQL → FE gauge + biểu đồ |
 | 2 | Tắt đèn LED cảnh báo | ESP32 bật LED khi độ ẩm KK < 40%, nút "Tắt cảnh báo" trên FE tắt LED qua MQTT |
 | 3 | Hiển thị độ ẩm đất | ESP32 đọc 10s/lần, publish trung bình 1 phút/lần → BE lưu PostgreSQL → FE gauge + biểu đồ |
 | 4 | Email nhắc tưới | BE nhận độ ẩm đất < 40% → gửi email qua SMTP (`smtplib`) tới các tài khoản đã đăng ký, nhắc lại mỗi 60 phút nếu đất vẫn khô |
@@ -23,6 +24,7 @@ MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpo
 
 | Topic | Chiều | Payload |
 |---|---|---|
+| `smartpot/g01/air/humidity` | ESP32 → BE | `{"humidity":55.2,"samples":5}` |
 | `smartpot/g01/led/state` | ESP32 → BE (retained) | `{"led":"on","muted":false,"humidity":35.2,"threshold":40}` |
 | `smartpot/g01/led/cmd` | BE → ESP32 | `{"action":"off"}` |
 | `smartpot/g01/soil/moisture` | ESP32 → BE | `{"moisture":35.2,"adc":2650,"samples":6}` |
@@ -34,6 +36,8 @@ MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpo
 | GET | `/api/health` | Trạng thái backend, MQTT |
 | POST | `/api/auth/register` | `{"email","password","confirm_password"}` → 201 / 400 / 409 |
 | POST | `/api/auth/login` | `{"email","password"}` → 200 `{"ok":true,"user":{...}}` / 401 |
+| GET | `/api/air/latest` | Độ ẩm không khí mới nhất + trạng thái ("Không khí khô"...) |
+| GET | `/api/air/history?limit=60` | Danh sách độ ẩm không khí gần nhất (tăng dần theo thời gian) |
 | GET | `/api/led/status` | Trạng thái đèn LED mới nhất do ESP32 gửi lên |
 | POST | `/api/led/off` | Publish lệnh tắt cảnh báo xuống ESP32 |
 | GET | `/api/soil/latest` | Độ ẩm đất mới nhất + trạng thái ("Đất khô, cần tưới"...) |
@@ -59,7 +63,7 @@ Broker công cộng: ai biết topic cũng publish/subscribe được, chỉ dù
 3. Publish giả lập ESP32 → topic `smartpot/g01/soil/moisture`, payload `{"moisture":35.2,"adc":2650,"samples":6}` → backend lưu DB, `GET /api/soil/latest` trả về giá trị mới.
 4. Gọi `POST /api/led/off` trên Swagger → MQTTX nhận `{"action":"off"}` ở `smartpot/g01/led/cmd`.
 
-**Backend FastAPI**: khởi động backend → `GET /api/health` phải trả `"mqtt_connected": true`; backend subscribe `led/state`, `soil/moisture` và publish lệnh vào `led/cmd`.
+**Backend FastAPI**: khởi động backend → `GET /api/health` phải trả `"mqtt_connected": true`; backend subscribe `led/state`, `soil/moisture` và publish lệnh vào `led/cmd`; backend subscribe `air/humidity`, `led/state`, `soil/moisture` và publish lệnh vào `led/cmd`.
 
 ### 1. Mạch (Wokwi)
 Code ESP32 ở `firmware/sketch.ino`, chạy mô phỏng trên <https://wokwi.com>. ESP32 kết nối tới `broker.hivemq.com` (xem mục 0), publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
