@@ -12,8 +12,8 @@ from . import db
 from .config import settings
 from .exceptions import AppError
 from .mqtt_client import mqtt_service
-from .routers import air, auth, led, soil
-from .services import air_service, led_service, soil_service
+from .routers import air, auth, buzzer, led, soil
+from .services import air_service, buzzer_service, led_service, soil_service
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s %(message)s"
@@ -32,6 +32,7 @@ async def lifespan(app: FastAPI):
             exc,
         )
     air_service.register_mqtt()
+    buzzer_service.register_mqtt()
     led_service.register_mqtt()
     soil_service.register_mqtt()
     mqtt_service.start()
@@ -63,9 +64,9 @@ async def db_error_handler(request: Request, exc: Exception) -> JSONResponse:
 
 app.include_router(air.router) # Thiếu dòng này thì API trả 404
 app.include_router(auth.router)
+app.include_router(buzzer.router) # Thiếu dòng này thì API trả 404
 app.include_router(led.router)
 app.include_router(soil.router)
-
 
 @app.get("/api/health", tags=["Hệ thống"])
 def health():
