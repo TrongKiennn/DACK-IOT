@@ -27,7 +27,8 @@ class Settings:
     # Ngưỡng
     AIR_HUMIDITY_THRESHOLD: float = _get_float("AIR_HUMIDITY_THRESHOLD", 40.0)
     SOIL_MOISTURE_THRESHOLD: float = _get_float("SOIL_MOISTURE_THRESHOLD", 40.0)
-
+    BUZZER_MUTE_SECONDS: int = int(os.getenv("BUZZER_MUTE_SECONDS", "10"))
+    
     # SMTP (gửi email nhắc tưới)
     SMTP_HOST: str = os.getenv("SMTP_HOST", "smtp.gmail.com")
     SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
