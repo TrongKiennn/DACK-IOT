@@ -21,6 +21,7 @@ MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpo
 | 5 | Đăng ký / đăng nhập | Email + mật khẩu, hash PBKDF2-SHA256 (có salt), lưu bảng `users` PostgreSQL, không dùng JWT |
 | 6 | Che nắng tự động | ESP32 chạy độc lập (không qua BE/FE): LDR (GPIO35) đọc 2s/lần, trung bình 5 mẫu; > 2400 ADC thì che, < 2100 thì mở, nằm giữa giữ nguyên; phải vượt ngưỡng liên tục 20s mới quay servo (GPIO19) |
 | 7 | Còi báo tưới nước | ESP32 bật còi (GPIO18) khi độ ẩm đất < 40%, tắt khi > 50%, gửi trạng thái 3s/lần; nút "Tắt còi" trên FE tạm tắt còi 10 giây qua MQTT, hết giờ mà đất vẫn khô thì còi kêu lại |
+| 8 | Lưu dữ liệu lên ThingSpeak | ESP32 gửi thẳng (không qua BE/FE) bằng HTTP POST 30s/lần lên channel "Pot IoT": field1 độ ẩm KK, field2 ánh sáng (ADC), field3 độ ẩm đất; entry ID > 0 là ghi thành công |
 
 ## MQTT topics
 
