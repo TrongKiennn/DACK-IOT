@@ -19,6 +19,7 @@ MQTT broker: **HiveMQ public** (`broker.hivemq.com:1883`), prefix topic `smartpo
 | 3 | Hiển thị độ ẩm đất | ESP32 đọc 10s/lần, publish trung bình 1 phút/lần → BE lưu PostgreSQL → FE gauge + biểu đồ |
 | 4 | Email nhắc tưới | BE nhận độ ẩm đất < 40% → gửi email qua SMTP (`smtplib`) tới các tài khoản đã đăng ký, nhắc lại mỗi 60 phút nếu đất vẫn khô |
 | 5 | Đăng ký / đăng nhập | Email + mật khẩu, hash PBKDF2-SHA256 (có salt), lưu bảng `users` PostgreSQL, không dùng JWT |
+| 6 | Che nắng tự động | ESP32 chạy độc lập (không qua BE/FE): LDR (GPIO35) đọc 2s/lần, trung bình 5 mẫu; > 2400 ADC thì che, < 2100 thì mở, nằm giữa giữ nguyên; phải vượt ngưỡng liên tục 20s mới quay servo (GPIO19) |
 | 7 | Còi báo tưới nước | ESP32 bật còi (GPIO18) khi độ ẩm đất < 40%, tắt khi > 50%, gửi trạng thái 3s/lần; nút "Tắt còi" trên FE tạm tắt còi 10 giây qua MQTT, hết giờ mà đất vẫn khô thì còi kêu lại |
 
 ## MQTT topics
