@@ -1,1 +1,2276 @@
-
+[
+    {
+        "id": "a1b2c3d4e5f60001",
+        "type": "tab",
+        "label": "Chậu cây thông minh",
+        "disabled": false,
+        "info": "Frontend Node-RED (FlowFuse Dashboard 2) cho đồ án Chậu cây thông minh.\nĐổi BACKEND_URL trong Environment của tab này nếu backend không chạy ở localhost:8000.",
+        "env": [
+            {
+                "name": "BACKEND_URL",
+                "value": "http://localhost:8000",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "47230878f7e0d5c4",
+        "type": "ui-base",
+        "name": "Smart Pot",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "1ed2298cda5cad8c",
+        "type": "ui-theme",
+        "name": "Smart Pot Theme",
+        "colors": {
+            "surface": "#1b5e20",
+            "primary": "#2e7d32",
+            "bgPage": "#f4f6f4",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9e0d9"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "6bd5cf40ece4367d",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "47230878f7e0d5c4",
+        "path": "/home",
+        "icon": "sprout",
+        "layout": "grid",
+        "theme": "1ed2298cda5cad8c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "false",
+        "disabled": "false"
+    },
+    {
+        "id": "2b9684ccba1a4331",
+        "type": "ui-group",
+        "name": "Đèn LED cảnh báo (ID 2)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "f6f5543b26483090",
+        "type": "ui-group",
+        "name": "Độ ẩm đất (ID 3)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "c22f401dc4502e17",
+        "type": "ui-group",
+        "name": "Lịch sử độ ẩm đất",
+        "page": "6bd5cf40ece4367d",
+        "width": "4",
+        "height": 1,
+        "order": 8,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ab90a8f92bc149c4",
+        "type": "ui-page",
+        "name": "Đăng nhập",
+        "ui": "47230878f7e0d5c4",
+        "path": "/login",
+        "icon": "account-lock",
+        "layout": "grid",
+        "theme": "1ed2298cda5cad8c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2f98fb71aa6dda06",
+        "type": "ui-group",
+        "name": "Đăng nhập",
+        "page": "ab90a8f92bc149c4",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "796592b503204af4",
+        "type": "ui-group",
+        "name": "Đăng ký",
+        "page": "ab90a8f92bc149c4",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "82089e92770971a7",
+        "type": "ui-group",
+        "name": "Chậu cây thông minh",
+        "page": "6bd5cf40ece4367d",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "5536a4f2022e8ee4",
+        "type": "ui-group",
+        "name": "Độ ẩm không khí (ID 1)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "8ab872e5053ba54a",
+        "type": "ui-group",
+        "name": "Lịch sử độ ẩm không khí",
+        "page": "6bd5cf40ece4367d",
+        "width": "4",
+        "height": 1,
+        "order": 9,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "b7a1c0d2e3f40701",
+        "type": "ui-group",
+        "name": "Còi nhắc tưới nước (ID 7)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "c8b98bd299696c90",
+        "type": "ui-group",
+        "name": "Cường độ ánh sáng (ID 6)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0547a617e2e402be",
+        "type": "ui-group",
+        "name": "Lịch sử cường độ ánh sáng",
+        "page": "6bd5cf40ece4367d",
+        "width": "4",
+        "height": 1,
+        "order": 10,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "254db25b57b3b03c",
+        "type": "ui-group",
+        "name": "Thông báo email (ID 4)",
+        "page": "6bd5cf40ece4367d",
+        "width": 6,
+        "height": 1,
+        "order": 7,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f5173555576a72bc",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 2 - Đèn LED cảnh báo độ ẩm không khí",
+        "info": "ESP32 bật LED khi độ ẩm KK < 40%. Nút 'Tắt cảnh báo' -> POST /api/led/off -> MQTT led/cmd.",
+        "x": 160,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "8bf66b33f9467028",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 2 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 150,
+        "wires": [
+            [
+                "0cd37d8b37f91bf1"
+            ]
+        ]
+    },
+    {
+        "id": "0cd37d8b37f91bf1",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/led/status",
+        "func": "msg.method = 'GET';\nmsg.url = env.get('BACKEND_URL') + '/api/led/status';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 150,
+        "wires": [
+            [
+                "03af45ce0d5a21a2"
+            ]
+        ]
+    },
+    {
+        "id": "03af45ce0d5a21a2",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 150,
+        "wires": [
+            [
+                "b3ef331aa6ba2a41"
+            ]
+        ]
+    },
+    {
+        "id": "b3ef331aa6ba2a41",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Định dạng trạng thái LED",
+        "func": "if (msg.statusCode !== 200) {\n    return [{ payload: 'Mất kết nối backend' }, { payload: '--' }];\n}\nconst s = msg.payload;\nconst hum = (s.humidity === null || s.humidity === undefined) ? '--' : s.humidity + ' %';\nreturn [{ payload: s.label }, { payload: hum }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 150,
+        "wires": [
+            [
+                "dcc1f1a1076c499f"
+            ],
+            [
+                "42eb4cb90d62a4dd"
+            ]
+        ]
+    },
+    {
+        "id": "dcc1f1a1076c499f",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "2b9684ccba1a4331",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái đèn",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 150,
+        "wires": []
+    },
+    {
+        "id": "42eb4cb90d62a4dd",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "2b9684ccba1a4331",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Độ ẩm không khí (ESP32)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 210,
+        "wires": []
+    },
+    {
+        "id": "0cb26d23d6011ac7",
+        "type": "ui-button",
+        "z": "a1b2c3d4e5f60001",
+        "group": "2b9684ccba1a4331",
+        "name": "",
+        "label": "Tắt cảnh báo",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "lightbulb-off-outline",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 290,
+        "wires": [
+            [
+                "0da529f449f369cb"
+            ]
+        ]
+    },
+    {
+        "id": "0da529f449f369cb",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "POST /api/led/off",
+        "func": "msg.method = 'POST';\nmsg.url = env.get('BACKEND_URL') + '/api/led/off';\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = {};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 290,
+        "wires": [
+            [
+                "f1fa66a882b6251e"
+            ]
+        ]
+    },
+    {
+        "id": "f1fa66a882b6251e",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 290,
+        "wires": [
+            [
+                "6cff4fbecba24199"
+            ]
+        ]
+    },
+    {
+        "id": "6cff4fbecba24199",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Kết quả",
+        "func": "if (msg.statusCode === 200) {\n    msg.payload = msg.payload.message;\n} else {\n    msg.payload = 'Lỗi: ' + ((msg.payload && msg.payload.detail) || 'không gọi được backend');\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 290,
+        "wires": [
+            [
+                "a4510384236c8e83"
+            ]
+        ]
+    },
+    {
+        "id": "a4510384236c8e83",
+        "type": "ui-notification",
+        "z": "a1b2c3d4e5f60001",
+        "ui": "47230878f7e0d5c4",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "4",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Đóng",
+        "allowConfirm": false,
+        "confirmText": "Xác nhận",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo",
+        "x": 1470,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "eb2ef538a7596d17",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 3 - Hiển thị độ ẩm đất",
+        "info": "ESP32 đọc độ ẩm đất 10s/lần, publish 1 phút/lần. BE lưu PostgreSQL. FE gọi API lấy dữ liệu.",
+        "x": 160,
+        "y": 330,
+        "wires": []
+    },
+    {
+        "id": "e3c9f647a14550d1",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 5 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            [
+                "11be01a6a43aafc0"
+            ]
+        ]
+    },
+    {
+        "id": "11be01a6a43aafc0",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/soil/latest",
+        "func": "msg.method = 'GET';\nmsg.url = env.get('BACKEND_URL') + '/api/soil/latest';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 380,
+        "wires": [
+            [
+                "144e00988b7b8002"
+            ]
+        ]
+    },
+    {
+        "id": "144e00988b7b8002",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 380,
+        "wires": [
+            [
+                "cd65653559e81b39"
+            ]
+        ]
+    },
+    {
+        "id": "cd65653559e81b39",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Định dạng độ ẩm đất",
+        "func": "if (msg.statusCode !== 200 || !msg.payload || msg.payload.moisture === null) {\n    const reason = msg.statusCode === 200 ? 'Chưa có dữ liệu' : 'Mất kết nối backend';\n    return [null, { payload: reason }, { payload: '--' }];\n}\nconst d = msg.payload;\nconst t = new Date(d.created_at).toLocaleTimeString('vi-VN');\nreturn [{ payload: d.moisture }, { payload: d.status }, { payload: t }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 380,
+        "wires": [
+            [
+                "3eb6e2634297f527"
+            ],
+            [
+                "cd737edc0988f9ef"
+            ],
+            [
+                "858f4a1a2ecbd1c3"
+            ]
+        ]
+    },
+    {
+        "id": "3eb6e2634297f527",
+        "type": "ui-gauge",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "group": "f6f5543b26483090",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Độ ẩm đất",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "water-percent",
+        "prefix": "",
+        "suffix": "%",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#e53935",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#fbc02d",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "50",
+                "color": "#43a047",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1040,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cd737edc0988f9ef",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "f6f5543b26483090",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1060,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "858f4a1a2ecbd1c3",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "f6f5543b26483090",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Cập nhật lúc",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "911453511bc2f1e0",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 30 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 580,
+        "wires": [
+            [
+                "9764573248a1d8f4"
+            ]
+        ]
+    },
+    {
+        "id": "9764573248a1d8f4",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/soil/history",
+        "func": "msg.method = 'GET';\nmsg.url = env.get('BACKEND_URL') + '/api/soil/history?limit=60';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 580,
+        "wires": [
+            [
+                "f55e65d4e99db8a9"
+            ]
+        ]
+    },
+    {
+        "id": "f55e65d4e99db8a9",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 580,
+        "wires": [
+            [
+                "a60b2825b918b5f9"
+            ]
+        ]
+    },
+    {
+        "id": "a60b2825b918b5f9",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Chuyển sang điểm biểu đồ",
+        "func": "if (msg.statusCode !== 200 || !Array.isArray(msg.payload)) return null;\nmsg.payload = msg.payload.map(r => ({ x: new Date(r.created_at).getTime(), y: r.moisture }));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 580,
+        "wires": [
+            [
+                "55bdc89fe1dc0925"
+            ]
+        ]
+    },
+    {
+        "id": "55bdc89fe1dc0925",
+        "type": "ui-chart",
+        "z": "a1b2c3d4e5f60001",
+        "group": "c22f401dc4502e17",
+        "name": "",
+        "label": "Độ ẩm đất (%)",
+        "order": 1,
+        "chartType": "line",
+        "category": "Độ ẩm đất",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 3,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2e7d32",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "8",
+        "className": "",
+        "interpolation": "linear",
+        "x": 800,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9999b29442a7bd73",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 5 - Đăng ký / Đăng nhập",
+        "info": "Form -> POST /api/auth/register | /api/auth/login. Mật khẩu được hash ở backend, lưu PostgreSQL.",
+        "x": 160,
+        "y": 910,
+        "wires": []
+    },
+    {
+        "id": "3acf96cae66e9734",
+        "type": "ui-form",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "group": "2f98fb71aa6dda06",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Email",
+                "key": "email",
+                "type": "email",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {},
+        "payload": "",
+        "submit": "Đăng nhập",
+        "cancel": "Xóa",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 160,
+        "y": 960,
+        "wires": [
+            [
+                "28d805c82da51ffa"
+            ]
+        ]
+    },
+    {
+        "id": "28d805c82da51ffa",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "POST /api/auth/login",
+        "func": "msg.method = 'POST';\nmsg.url = env.get('BACKEND_URL') + '/api/auth/login';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 960,
+        "wires": [
+            [
+                "7b603b5771090fa4"
+            ]
+        ]
+    },
+    {
+        "id": "7b603b5771090fa4",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 670,
+        "y": 960,
+        "wires": [
+            [
+                "bfe4c3b26dced7a2"
+            ]
+        ]
+    },
+    {
+        "id": "bfe4c3b26dced7a2",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Xử lý đăng nhập",
+        "func": "if (msg.statusCode === 200 && msg.payload && msg.payload.ok) {\n    const email = msg.payload.user.email;\n    flow.set('currentUser', email);\n    return [\n        { payload: 'Xin chào ' + email },\n        [\n            { payload: { pages: { show: ['Dashboard'], hide: ['Đăng nhập'] } } },\n            { payload: { page: 'Dashboard' } }\n        ],\n        { payload: email }\n    ];\n}\nconst detail = (msg.payload && msg.payload.detail) || 'Không gọi được backend';\nreturn [{ payload: 'Đăng nhập thất bại: ' + detail }, null, null];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 960,
+        "wires": [
+            [
+                "a4510384236c8e83"
+            ],
+            [
+                "04ff0a05452aec25"
+            ],
+            [
+                "fed8e646d4192ae3",
+                "ddea3d990797fe6e"
+            ]
+        ]
+    },
+    {
+        "id": "d1ee997c0fe500ae",
+        "type": "ui-form",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "group": "796592b503204af4",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Email",
+                "key": "email",
+                "type": "email",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu (tối thiểu 6 ký tự)",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Nhập lại mật khẩu",
+                "key": "confirm_password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {},
+        "payload": "",
+        "submit": "Tạo tài khoản",
+        "cancel": "Xóa",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 160,
+        "y": 1040,
+        "wires": [
+            [
+                "ca9d74079d418244"
+            ]
+        ]
+    },
+    {
+        "id": "ca9d74079d418244",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "POST /api/auth/register",
+        "func": "msg.method = 'POST';\nmsg.url = env.get('BACKEND_URL') + '/api/auth/register';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1040,
+        "wires": [
+            [
+                "7f8e80d0f367ffd6"
+            ]
+        ]
+    },
+    {
+        "id": "7f8e80d0f367ffd6",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 1040,
+        "wires": [
+            [
+                "a71b960d8ac6d583"
+            ]
+        ]
+    },
+    {
+        "id": "a71b960d8ac6d583",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Xử lý đăng ký",
+        "func": "if ((msg.statusCode === 200 || msg.statusCode === 201) && msg.payload && msg.payload.ok) {\n    msg.payload = 'Đăng ký thành công ' + msg.payload.user.email + '. Hãy đăng nhập.';\n} else {\n    msg.payload = 'Đăng ký thất bại: ' + ((msg.payload && msg.payload.detail) || 'Không gọi được backend');\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 1040,
+        "wires": [
+            [
+                "a4510384236c8e83"
+            ]
+        ]
+    },
+    {
+        "id": "fed8e646d4192ae3",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "82089e92770971a7",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Tài khoản",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "6cd4c0e5d26cbcdf",
+        "type": "ui-button",
+        "z": "a1b2c3d4e5f60001",
+        "group": "82089e92770971a7",
+        "name": "",
+        "label": "Đăng xuất",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "logout",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 1120,
+        "wires": [
+            [
+                "1a08d4196c96f907"
+            ]
+        ]
+    },
+    {
+        "id": "1a08d4196c96f907",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Đăng xuất",
+        "func": "const email = flow.get('currentUser');\nflow.set('currentUser', null);\nreturn [\n    { payload: email ? 'Đã đăng xuất ' + email : 'Đã đăng xuất' },\n    [\n        { payload: { pages: { show: ['Đăng nhập'], hide: ['Dashboard'] } } },\n        { payload: { page: 'Đăng nhập' } }\n    ],\n    { payload: '--' }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1120,
+        "wires": [
+            [
+                "a4510384236c8e83"
+            ],
+            [
+                "04ff0a05452aec25"
+            ],
+            [
+                "fed8e646d4192ae3",
+                "ddea3d990797fe6e"
+            ]
+        ]
+    },
+    {
+        "id": "04ff0a05452aec25",
+        "type": "ui-control",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Điều hướng trang",
+        "ui": "47230878f7e0d5c4",
+        "events": "none",
+        "outputs": 0,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 610,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "a22e89e5c2efb5d6",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 5 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 1320,
+        "wires": [
+            [
+                "3aca2440544ea79f"
+            ]
+        ]
+    },
+    {
+        "id": "3aca2440544ea79f",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/air/latest",
+        "func": "msg.method = 'GET';\nmsg.url = env.get('BACKEND_URL') + '/api/air/latest';\n// BACKEND_URL là biến của tab, đang là http://localhost:8000\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 1320,
+        "wires": [
+            [
+                "f77bd6c482f41328"
+            ]
+        ]
+    },
+    {
+        "id": "f77bd6c482f41328",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 550,
+        "y": 1320,
+        "wires": [
+            [
+                "040d56ecfc7ce904"
+            ]
+        ]
+    },
+    {
+        "id": "040d56ecfc7ce904",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Định dạng độ ẩm không khí",
+        "func": "if (msg.statusCode !== 200 || !msg.payload || msg.payload.humidity === null) {\n    // Backend lỗi hoặc DB trống thì chỉ hiện thông báo, không đưa số vào gauge\n    const reason = msg.statusCode === 200 ? 'Chưa có dữ liệu' : 'Mất kết nối backend';\n    return [null, { payload: reason }, { payload: '--' }];\n}\nconst d = msg.payload;\nconst t = new Date(d.created_at).toLocaleTimeString('vi-VN');\n// Đổi giờ UTC sang giờ trên máy\nreturn [{ payload: d.humidity}, { payload: d.status }, { payload: t }];\n// Ba đầu ra lần lượt là gauge, trạng thái, giờ cập nhật",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 1320,
+        "wires": [
+            [
+                "aa4be4fdf9caa92f"
+            ],
+            [
+                "0b95303b66388813"
+            ],
+            [
+                "9a36ce768b84d1fe"
+            ]
+        ]
+    },
+    {
+        "id": "aa4be4fdf9caa92f",
+        "type": "ui-gauge",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Độ ẩm không khí",
+        "group": "5536a4f2022e8ee4",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 6,
+        "height": 4,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Độ ẩm không khí",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "water-percent",
+        "prefix": "",
+        "suffix": "%",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#e53935",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#43a047",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1070,
+        "y": 1320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0b95303b66388813",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "5536a4f2022e8ee4",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1060,
+        "y": 1380,
+        "wires": []
+    },
+    {
+        "id": "9a36ce768b84d1fe",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "5536a4f2022e8ee4",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Cập nhật lúc",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1000,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "cf043bb2905d9351",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 1 - Đọc độ ẩm không khí",
+        "info": "ESP32 đọc độ ẩm đất 10s/lần, publish 1 phút/lần. BE lưu PostgreSQL. FE gọi API lấy dữ liệu.",
+        "x": 110,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "1abdf1ea3e39c0de",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 5 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 1540,
+        "wires": [
+            [
+                "1e2392789fc81ae8"
+            ]
+        ]
+    },
+    {
+        "id": "1e2392789fc81ae8",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/air/history",
+        "func": "msg.method = 'GET';\nmsg.url = env.get('BACKEND_URL') + '/api/air/history?limit=60';\nmsg.headers = { 'content-type': 'application/json' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 1540,
+        "wires": [
+            [
+                "240e54ea11002bbc"
+            ]
+        ]
+    },
+    {
+        "id": "240e54ea11002bbc",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 550,
+        "y": 1540,
+        "wires": [
+            [
+                "228e48cb552f3d8c"
+            ]
+        ]
+    },
+    {
+        "id": "228e48cb552f3d8c",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Chuyển sang điểm biểu đồ",
+        "func": "if (msg.statusCode !== 200 || !Array.isArray(msg.payload)) return null;\nmsg.payload = msg.payload.map(r => ({ x: new Date(r.created_at).getTime(), y: r.humidity }));\n// Mỗi bản ghi thành một điểm: x là thời gian, y là độ ẩm\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 1540,
+        "wires": [
+            [
+                "cfe927349e02ec5d"
+            ]
+        ]
+    },
+    {
+        "id": "cfe927349e02ec5d",
+        "type": "ui-chart",
+        "z": "a1b2c3d4e5f60001",
+        "group": "8ab872e5053ba54a",
+        "name": "",
+        "label": "Độ ẩm không khí (%)",
+        "order": 1,
+        "chartType": "line",
+        "category": "Độ ẩm không khí",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 3,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2e7d32",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "8",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1040,
+        "y": 1540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c07e000000000701",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 7 - Còi nhắc tưới nước",
+        "info": "ESP32 bật còi khi độ ẩm đất < 40%, tắt khi > 50%, gửi buzzer/state 3 giây/lần. FE hỏi GET /api/buzzer/status mỗi 2 giây; nút Tắt còi gọi POST /api/buzzer/mute.",
+        "x": 110,
+        "y": 1680,
+        "wires": []
+    },
+    {
+        "id": "c07e000000000702",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 2 giây",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 1730,
+        "wires": [
+            [
+                "c07e000000000703"
+            ]
+        ]
+    },
+    {
+        "id": "c07e000000000703",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "GET /api/buzzer/status",
+        "func": "msg.method = 'GET';\n// Báo cho node http request phía sau biết phải gửi kiểu GET. \n// Node đó đặt Method = \"- set by msg.method -\" nên nó đọc giá trị từ đây\nmsg.url = env.get('BACKEND_URL') + '/api/buzzer/status';\n// Ghép địa chỉ backend với đường dẫn API\nmsg.headers = { 'content-type': 'application/json' };\n// Khai báo dữ liệu dạng JSON rồi chuyển msg sang node tiếp theo\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1730,
+        "wires": [
+            [
+                "c07e000000000704"
+            ]
+        ]
+    },
+    {
+        "id": "c07e000000000704",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 1730,
+        "wires": [
+            [
+                "c07e000000000705"
+            ]
+        ]
+    },
+    {
+        "id": "c07e000000000705",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Định dạng trạng thái còi",
+        "func": "if (msg.statusCode !== 200) {\n    return [{ payload: 'Mất kết nối backend' }, { payload: '--' }];\n}\n// Nếu backend tắt hoặc báo lỗi, ô trên hiện \"Mất kết nối backend\", ô dưới hiện \"--\". \n// Mảng [a, b] nghĩa là gửi a ra ngõ 1 và b ra ngõ 2\nconst s = msg.payload;\n// s là JSON backend trả về, \n// ví dụ {\"buzzer\":\"off\",\"muted\":true,\"remaining\":7,\"moisture\":35.2,\"label\":\"Tạm tắt, còn 7 giây\",...}\nconst moisture = (s.moisture === null || s.moisture === undefined) ? '--' : s.moisture.toFixed(1) + ' %';\n// Khi ESP32 chưa gửi gì thì moisture là null, nên hiện \"--\". \n// Nếu có số thì toFixed(1) làm tròn còn 1 chữ số, tránh kiểu 35.20000076\nreturn [{ payload: s.label }, { payload: moisture }];\n// Ngõ 1 nhận label, chuỗi tiếng Việt backend đã soạn sẵn (\"Đang kêu\", \"Tạm tắt, còn 7 giây\", \"Tắt\"). \n// Ngõ 2 nhận độ ẩm đất",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1730,
+        "wires": [
+            [
+                "c07e000000000706"
+            ],
+            [
+                "c07e000000000707"
+            ]
+        ]
+    },
+    {
+        "id": "c07e000000000706",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "b7a1c0d2e3f40701",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái còi",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 1730,
+        "wires": []
+    },
+    {
+        "id": "c07e000000000707",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "b7a1c0d2e3f40701",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Độ ẩm đất (ESP32)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 1790,
+        "wires": []
+    },
+    {
+        "id": "c07e000000000708",
+        "type": "ui-button",
+        "z": "a1b2c3d4e5f60001",
+        "group": "b7a1c0d2e3f40701",
+        "name": "",
+        "label": "Tắt còi",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "bell-off-outline",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 160,
+        "y": 1870,
+        "wires": [
+            [
+                "c07e000000000709"
+            ]
+        ]
+    },
+    {
+        "id": "c07e000000000709",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "POST /api/buzzer/mute",
+        "func": "msg.method = 'POST';\nmsg.url = env.get('BACKEND_URL') + '/api/buzzer/mute';\nmsg.headers = { 'content-type': 'application/json' };\nmsg.payload = {};\nreturn msg;\n\n// giống node GET, nhưng msg.method = 'POST' và msg.payload = {}. \n// API này không cần dữ liệu gửi lên vì backend tự lấy số giây từ BUZZER_MUTE_SECONDS",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1870,
+        "wires": [
+            [
+                "c07e00000000070a"
+            ]
+        ]
+    },
+    {
+        "id": "c07e00000000070a",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 1870,
+        "wires": [
+            [
+                "c07e00000000070b"
+            ]
+        ]
+    },
+    {
+        "id": "c07e00000000070b",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Kết quả",
+        "func": "if (msg.statusCode === 200) {\n    msg.payload = msg.payload.message;\n    // Gọi thành công thì hiện câu \"Đã gửi lệnh tạm tắt còi xuống thiết bị\"\n} else {\n    msg.payload = 'Lỗi: ' + ((msg.payload && msg.payload.detail) || 'không gọi được backend');\n    // Nếu lỗi thì hiện lý do backend trả về\n}\nreturn msg;\n\n// Nhóm còi có node thông báo riêng (\"Thông báo còi\"), \n// không dùng chung node của ID khác. \n// Lý do là khi import, Node-RED có thể bỏ dây nối sang node có sẵn trong flow. \n// Tách riêng thì chắc chắn chạy được.",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 1870,
+        "wires": [
+            [
+                "c07e00000000070c"
+            ]
+        ]
+    },
+    {
+        "id": "c07e00000000070c",
+        "type": "ui-notification",
+        "z": "a1b2c3d4e5f60001",
+        "ui": "47230878f7e0d5c4",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "4",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Đóng",
+        "allowConfirm": false,
+        "confirmText": "Xác nhận",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo còi",
+        "x": 1050,
+        "y": 1870,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7c8db0d0ca5d8916",
+        "type": "comment",
+        "z": "a1b2c3d4e5f60001",
+        "name": "ID 8 - Thingspeak",
+        "info": "",
+        "x": 80,
+        "y": 1980,
+        "wires": []
+    },
+    {
+        "id": "82513120eaeece3a",
+        "type": "inject",
+        "z": "a1b2c3d4e5f60001",
+        "name": "mỗi 30 giây",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 2060,
+        "wires": [
+            [
+                "125f219aa869d2da"
+            ]
+        ]
+    },
+    {
+        "id": "125f219aa869d2da",
+        "type": "http request",
+        "z": "a1b2c3d4e5f60001",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.thingspeak.com/channels/3625973/fields/2.json?api_key=ZBXHO1ODZKAVDP35&results=60",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 390,
+        "y": 2060,
+        "wires": [
+            [
+                "79d88e8bb964c093"
+            ]
+        ]
+    },
+    {
+        "id": "79d88e8bb964c093",
+        "type": "function",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Hiển thị ánh sáng",
+        "func": "const feeds = (msg.payload.feeds || []).filter(f => f.field2 != null);\n// Lấy danh sách bản ghi, bỏ những bản không có ánh sáng\nif (feeds.length === 0) return null; // Không có dữ liệu thì dừng\n\nconst latest = feeds[feeds.length - 1];\nconst gauge = { payload: Number(latest.field2) };\n// Bản cuối là mới nhất, dùng cho gauge. Number đổi chuỗi thành số\nconst chart = {\n    action: \"replace\",\n    payload: feeds.map(f => ({ x: new Date(f.created_at).getTime(), y: Number(f.field2) }))\n}; // Tạo danh sách điểm cho biểu đồ: x là thời gian, y là ánh sáng. \n// replace thay toàn bộ dữ liệu cũ, tránh bị lặp điểm\n\nconst value = Number(latest.field2);\nlet label = \"Trung bình\"; // Lấy giá trị mới nhất, mặc định là vùng giữa (2100–2400)\nif (value > 2400) label = \"Sáng mạnh\";\nif (value < 2100) label = \"Sáng yếu\";\nconst status = { payload: label };\nconst time = { payload: new Date(latest.created_at).toLocaleTimeString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" }) };\n// Tạo nội dung 2 dòng. Giờ được đổi sang giờ Việt Nam\nreturn [gauge, chart, status, time]; // Cổng 1 cho gauge, cổng 2 cho biểu đồ",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 2060,
+        "wires": [
+            [
+                "84cc8eec74b48a81",
+                "2e59be6e5ae46a67"
+            ],
+            [
+                "f3b74519b10e3e50",
+                "2e59be6e5ae46a67"
+            ],
+            [
+                "538367373c3911fd",
+                "2e59be6e5ae46a67"
+            ],
+            [
+                "04ffe1e6575bb4bd",
+                "2e59be6e5ae46a67"
+            ]
+        ]
+    },
+    {
+        "id": "2e59be6e5ae46a67",
+        "type": "debug",
+        "z": "a1b2c3d4e5f60001",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 2060,
+        "wires": []
+    },
+    {
+        "id": "84cc8eec74b48a81",
+        "type": "ui-gauge",
+        "z": "a1b2c3d4e5f60001",
+        "name": "Ánh sáng",
+        "group": "c8b98bd299696c90",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Ánh sáng",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2100",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2400",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 860,
+        "y": 2000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f3b74519b10e3e50",
+        "type": "ui-chart",
+        "z": "a1b2c3d4e5f60001",
+        "group": "0547a617e2e402be",
+        "name": "Biểu đồ ánh sáng",
+        "label": "Ánh sáng (ADC)",
+        "order": 1,
+        "chartType": "line",
+        "category": "Ánh sáng",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "ADC",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "4095",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2e7d32",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#73f906"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 890,
+        "y": 2120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "538367373c3911fd",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "c8b98bd299696c90",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Trạng thái",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 880,
+        "y": 2180,
+        "wires": []
+    },
+    {
+        "id": "04ffe1e6575bb4bd",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "c8b98bd299696c90",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Cường độ ánh sáng",
+        "label": "Cập nhật lúc",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 2240,
+        "wires": []
+    },
+    {
+        "id": "e01530abb57ae74c",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "254db25b57b3b03c",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "",
+        "label": "Gửi khi độ ẩm đất < 40%",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 170,
+        "y": 2380,
+        "wires": []
+    },
+    {
+        "id": "5f0c09f844e4e428",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "254db25b57b3b03c",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Nhắc lại mỗi 60 phút nếu đất vẫn khô",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 210,
+        "y": 2440,
+        "wires": []
+    },
+    {
+        "id": "ddea3d990797fe6e",
+        "type": "ui-text",
+        "z": "a1b2c3d4e5f60001",
+        "group": "254db25b57b3b03c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Gửi tới",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 110,
+        "y": 2320,
+        "wires": []
+    },
+    {
+        "id": "04dfc9b9f662eef9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.0"
+        }
+    }
+]
