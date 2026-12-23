@@ -74,7 +74,14 @@ Broker công cộng: ai biết topic cũng publish/subscribe được, chỉ dù
 **Backend FastAPI**: khởi động backend → `GET /api/health` phải trả `"mqtt_connected": true`; backend subscribe `air/humidity`, `led/state`, `soil/moisture`, `buzzer/state` và publish lệnh vào `led/cmd`, `buzzer/cmd`.
 
 ### 1. Mạch (Wokwi)
-Code ESP32 ở `firmware/sketch.ino`, chạy mô phỏng trên <https://wokwi.com>. ESP32 kết nối tới `broker.hivemq.com` (xem mục 0), publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
+Mô phỏng ESP32 trên Wokwi, kết nối tới `broker.hivemq.com` (xem mục 0), publish/subscribe đúng các topic và payload ở bảng **MQTT topics**.
+
+| Bản | Link |
+|---|---|
+| Bản đầy đủ (ID 1, 2, 3, 6, 7, 8) | <https://wokwi.com/projects/483641769380315137> |
+
+Cách chạy: mở link, bấm ▶ và để tab Wokwi hiển thị (tab bị ẩn chạy rất chậm). Nếu kẹt ở "Dang ket noi WiFi", bấm ↻ Restart.
+Với ThingSpeak (ID 8), điền Write API Key của channel "Pot IoT" vào `THINGSPEAK_API_KEY` trong sketch. Không đưa key lên GitHub.
 
 ### 2. PostgreSQL
 ```bash
@@ -99,4 +106,11 @@ uvicorn app.main:app --reload --port 8000
 **Thời gian tạm tắt còi (ID 7)**: `BUZZER_MUTE_SECONDS` trong `backend/.env` (mặc định 10 giây).
 
 ### 4. Frontend (Node-RED)
-Flow Node-RED làm riêng (không nằm trong repo), dùng node `http request` gọi các API ở bảng **API** tới `http://localhost:8000`. Body POST gửi dạng JSON.
+Flow Node-RED dùng node `http request` gọi các API ở bảng **API** tới `http://localhost:8000`.
+
+1. Cài Node-RED và Dashboard 2.0: `npm install -g node-red` rồi cài palette `@flowfuse/node-red-dashboard` (Menu → Manage palette).
+2. Chạy: `node-red smartpot.json` (file flow đặt trong thư mục `node-red/` của repo).
+3. Mở editor: <http://localhost:1880>
+4. Mở website: <http://localhost:1880/dashboard/login>
+
+Thứ tự bật hệ thống: Docker (PostgreSQL) → Backend → Wokwi → Node-RED.
